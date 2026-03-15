@@ -1,0 +1,33 @@
+export enum Permission {
+  READ = 'READ',
+  WRITE = 'WRITE',
+  EDIT = 'EDIT',
+  DELETE = 'DELETE',
+  EXPORT = 'EXPORT',
+  IMPORT = 'IMPORT',
+  PRINT = 'PRINT',
+}
+
+export enum Status {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  BANNED = 'BANNED',
+}
+
+export enum RoleStatus {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+}
+
+export enum MaterialType {
+  RAW = 'RAW',
+  SEMI_FINISHED = 'SEMI_FINISHED',
+  FINISHED = 'FINISHED',
+  SERVICE = 'SERVICE',
+}
+
+export enum BomStatus {
+  DRAFT = 'DRAFT',
+  ACTIVE = 'ACTIVE',
+  OBSOLETE = 'OBSOLETE',
+}

@@ -1,0 +1,250 @@
+import { DataSource } from 'typeorm';
+import { Seeder } from './seeder.config';
+
+/**
+ * Seeds the permissions table with standard system permissions.
+ */
+export const PermissionsSeeder: Seeder = {
+  name: 'PermissionsSeeder',
+
+  async run(dataSource: DataSource): Promise<void> {
+    const queryRunner = dataSource.createQueryRunner();
+
+    try {
+      const permissions = [
+        // HRIS - Employee
+        {
+          module: 'hris',
+          resource: 'employee',
+          action: 'view',
+          slug: 'hris.employee.view',
+          name: 'View Employees',
+        },
+        {
+          module: 'hris',
+          resource: 'employee',
+          action: 'create',
+          slug: 'hris.employee.create',
+          name: 'Create Employees',
+        },
+        {
+          module: 'hris',
+          resource: 'employee',
+          action: 'update',
+          slug: 'hris.employee.update',
+          name: 'Update Employees',
+        },
+        {
+          module: 'hris',
+          resource: 'employee',
+          action: 'delete',
+          slug: 'hris.employee.delete',
+          name: 'Delete Employees',
+        },
+        {
+          module: 'hris',
+          resource: 'employee',
+          action: 'manage',
+          slug: 'hris.employee.manage',
+          name: 'Manage Employees',
+        },
+        // HRIS - Attendance
+        {
+          module: 'hris',
+          resource: 'attendance',
+          action: 'log',
+          slug: 'hris.attendance.log',
+          name: 'Log Attendance',
+        },
+        {
+          module: 'hris',
+          resource: 'attendance',
+          action: 'view',
+          slug: 'hris.attendance.view',
+          name: 'View Attendance',
+        },
+        // HRIS - Leave
+        {
+          module: 'hris',
+          resource: 'leave',
+          action: 'request',
+          slug: 'hris.leave.request',
+          name: 'Request Leave',
+        },
+        {
+          module: 'hris',
+          resource: 'leave',
+          action: 'manage',
+          slug: 'hris.leave.manage',
+          name: 'Manage Leaves',
+        },
+        // HRIS - Leave Type
+        {
+          module: 'hris',
+          resource: 'leave_type',
+          action: 'manage',
+          slug: 'hris.leave_type.manage',
+          name: 'Manage Leave Types',
+        },
+        // HRIS - Branch
+        {
+          module: 'hris',
+          resource: 'branch',
+          action: 'view',
+          slug: 'hris.branch.view',
+          name: 'View Branches',
+        },
+        {
+          module: 'hris',
+          resource: 'branch',
+          action: 'manage',
+          slug: 'hris.branch.manage',
+          name: 'Manage Branches',
+        },
+        // HRIS - Department
+        {
+          module: 'hris',
+          resource: 'department',
+          action: 'view',
+          slug: 'hris.department.view',
+          name: 'View Departments',
+        },
+        {
+          module: 'hris',
+          resource: 'department',
+          action: 'manage',
+          slug: 'hris.department.manage',
+          name: 'Manage Departments',
+        },
+        // HRIS - Designation
+        {
+          module: 'hris',
+          resource: 'designation',
+          action: 'view',
+          slug: 'hris.designation.view',
+          name: 'View Designations',
+        },
+        {
+          module: 'hris',
+          resource: 'designation',
+          action: 'manage',
+          slug: 'hris.designation.manage',
+          name: 'Manage Designations',
+        },
+        // HRIS - Payroll (Pay Periods)
+        {
+          module: 'hris',
+          resource: 'payroll',
+          action: 'view',
+          slug: 'hris.payroll.view',
+          name: 'View Pay Periods',
+        },
+        {
+          module: 'hris',
+          resource: 'payroll',
+          action: 'manage',
+          slug: 'hris.payroll.manage',
+          name: 'Manage Pay Periods',
+        },
+        // HRIS - Timesheet
+        {
+          module: 'hris',
+          resource: 'timesheet',
+          action: 'view',
+          slug: 'hris.timesheet.view',
+          name: 'View Timesheets',
+        },
+        {
+          module: 'hris',
+          resource: 'timesheet',
+          action: 'manage',
+          slug: 'hris.timesheet.manage',
+          name: 'Manage Timesheets',
+        },
+        // System - Role
+        {
+          module: 'system',
+          resource: 'role',
+          action: 'view',
+          slug: 'system.role.view',
+          name: 'View Roles',
+        },
+        {
+          module: 'system',
+          resource: 'role',
+          action: 'manage',
+          slug: 'system.role.manage',
+          name: 'Manage Roles',
+        },
+        // System - User
+        {
+          module: 'system',
+          resource: 'user',
+          action: 'view',
+          slug: 'system.user.view',
+          name: 'View Users',
+        },
+        {
+          module: 'system',
+          resource: 'user',
+          action: 'manage',
+          slug: 'system.user.manage',
+          name: 'Manage Users',
+        },
+        // System - Permission
+        {
+          module: 'system',
+          resource: 'permission',
+          action: 'view',
+          slug: 'system.permission.view',
+          name: 'View Permissions',
+        },
+        // System - Session
+        {
+          module: 'system',
+          resource: 'session',
+          action: 'view',
+          slug: 'system.session.view',
+          name: 'View Sessions',
+        },
+        {
+          module: 'system',
+          resource: 'session',
+          action: 'manage',
+          slug: 'system.session.manage',
+          name: 'Manage Sessions',
+        },
+      ];
+
+      for (const perm of permissions) {
+        const existing = await queryRunner.query(
+          `SELECT id FROM "system"."permissions" WHERE slug = $1`,
+          [perm.slug],
+        );
+
+        if (existing.length === 0) {
+          await queryRunner.query(
+            `INSERT INTO "system"."permissions" (
+              "module",
+              "resource",
+              "action",
+              "slug",
+              "name",
+              "is_active",
+              "created_at",
+              "updated_at"
+            ) VALUES ($1, $2, $3, $4, $5, true, NOW(), NOW())`,
+            [perm.module, perm.resource, perm.action, perm.slug, perm.name],
+          );
+          console.log(`  ✅ Created permission: ${perm.slug}`);
+        } else {
+          console.log(
+            `  ⏭️  Permission "${perm.slug}" already exists, skipping...`,
+          );
+        }
+      }
+    } finally {
+      await queryRunner.release();
+    }
+  },
+};
